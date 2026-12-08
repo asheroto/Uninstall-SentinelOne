@@ -74,9 +74,15 @@ available to you, such as:
    `y` leaves the drive untouched.
 6. Before booting Windows, undo any BIOS changes you made (AHCI back to RAID/RST,
    Secure Boot back on).
-7. Boot Windows. Run the PowerShell one-liner the script prints at the end (it clears
-   the Security Center registration, which lives in the WMI repository and cannot be
-   reached offline), then confirm the agent is gone before re-enrolling:
+7. Boot Windows and run this in an elevated PowerShell (the script also prints it at
+   the end). It clears the Security Center registration, which lives in the WMI
+   repository and cannot be reached offline:
+
+   ```powershell
+   Get-CimInstance -Namespace root\SecurityCenter2 -ClassName AntiVirusProduct | Where-Object displayName -eq 'Sentinel Agent' | Remove-CimInstance
+   ```
+
+   Then confirm the agent is gone before re-enrolling:
    `Get-Service Sentinel*` returns nothing and `C:\Program Files\SentinelOne` no
    longer exists.
 
